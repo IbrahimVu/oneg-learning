@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Chia video MP4 thành 4 phần ngay trên máy, giữ dữ liệu hình và tiếng gốc để tải lên GitHub.">
+  <title>Chia video thành 4 phần | ONE-G</title>
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <main class="container">
+    <a class="back" href="../">← Về website ONE-G</a>
+    <header><span class="badge">CÔNG CỤ ONE-G</span><h1>Chia video thành 4 phần</h1><p>Giữ luồng hình và tiếng gốc, không mã hóa lại. Video được xử lý ngay trên máy bạn, không tải lên máy chủ.</p></header>
+    <section class="panel" aria-labelledby="select-heading">
+      <h2 id="select-heading">1. Chọn video gốc</h2>
+      <label class="file-label" for="video-file">Tệp MP4 cần chia</label>
+      <input id="video-file" type="file" accept="video/mp4,.mp4">
+      <p id="file-info" class="muted">Chọn tệp Video_GTCL_KNL.mp4 từ máy của bạn.</p>
+      <label class="file-label" for="upload-limit">Bạn sẽ tải các phần lên GitHub bằng cách nào?</label>
+      <select id="upload-limit"><option value="web">Trình duyệt — giới hạn 25 MiB mỗi tệp</option><option value="git">Git / GitHub Desktop — giới hạn 100 MiB mỗi tệp</option></select>
+      <p class="hint">Điểm chia nằm tại keyframe nên thời lượng 4 phần có thể khác nhau. Công cụ cân bằng dung lượng và kiểm tra từng phần trước khi cho tải xuống.</p>
+      <div class="actions"><button id="split" disabled>Chia thành 4 phần</button><button id="cancel" class="secondary" hidden>Hủy xử lý</button></div>
+      <div class="status" role="status" aria-live="polite"><strong id="status">Sẵn sàng khi bạn chọn video.</strong><p id="detail"></p></div>
+      <progress id="progress" max="100" value="0" hidden aria-label="Tiến độ xử lý"></progress>
+    </section>
+    <section id="results" class="panel" hidden aria-labelledby="result-heading"><h2 id="result-heading">2. Tải 4 video đã chia</h2><p id="verification"></p><div id="parts" class="parts"></div><a id="manifest" class="download secondary" download> Tải thông tin kiểm tra </a></section>
+    <aside class="note"><strong>Giữ nguyên chất lượng</strong><p>Các gói dữ liệu hình và tiếng của 4 phần được đối chiếu với tệp gốc. Nếu không khớp, không có đủ keyframe, hoặc không đạt giới hạn dung lượng đã chọn, công cụ sẽ báo lỗi và không đổi sang chế độ nén.</p></aside>
+    <footer>Video ở trên thiết bị của bạn trong toàn bộ quá trình. <a href="./THIRD_PARTY_NOTICES.txt">Thông tin phần mềm</a></footer>
+  </main>
+</body>
+</html>

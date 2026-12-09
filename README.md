@@ -44,6 +44,22 @@ Workflow tự sao chép các tệp này vào website và bật nút mở tương
 
 Nội dung PDF quyết định bản quét và video chưa được đối chiếu đầy đủ. Phần đã có trên site không thay thế toàn văn tài liệu gốc.
 
+## Chia video thành 4 phần trên trình duyệt
+
+Trang `/chia-video/` xử lý tệp MP4 ngay trên máy người học; không gửi nội dung video đến máy chủ hay dịch vụ khác. Công cụ dùng stream copy tại keyframe, giữ codec, độ phân giải và thông số âm thanh. Các gói dữ liệu hình/tiếng của 4 phần được đối chiếu bằng SHA-256 với gốc trước khi hiện nút tải.
+
+Chọn giới hạn 25 MiB/tệp cho giao diện web GitHub hoặc 100 MiB/tệp cho Git/GitHub Desktop. Nếu không thể chia thành đúng 4 phần vừa giới hạn mà giữ nguyên dữ liệu, công cụ dừng và báo rõ; không tự giảm chất lượng.
+
+```sh
+npm ci
+npm run prepare-site -- course/ONE-G_Hoc_tap_On_luyen.html
+npm run test:splitter
+npm run build-splitter
+npm run preview
+```
+
+Mở `http://localhost:3000/chia-video/`. Mã nguồn ở `tools/video-splitter/`; bộ xử lý được phục vụ cùng website trên GitHub Pages. Thời lượng từng phần có thể khác nhau theo vị trí keyframe.
+
 ## Nguồn tham chiếu
 
 - Cuộc trò chuyện “Tạo site học tập”.

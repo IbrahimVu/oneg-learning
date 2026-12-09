@@ -9,7 +9,10 @@ on:
       - '*.html'
       - '*.htm'
       - 'scripts/**'
+      - 'tools/**'
+      - 'tests/**'
       - 'package.json'
+      - 'package-lock.json'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -33,9 +36,16 @@ jobs:
       - uses: actions/setup-node@v7.2.0
         with:
           node-version: '22'
+      - name: Install video tool dependencies
+        run: npm ci
       - name: Prepare and check course HTML
         id: course
         run: npm run prepare-site -- course/ONE-G_Hoc_tap_On_luyen.html
+      - name: Check video splitting rules
+        run: npm run test:splitter
+      - name: Build local video splitter
+        if: steps.course.outputs.ready == 'true'
+        run: npm run build-splitter
       - uses: actions/configure-pages@v5
         if: steps.course.outputs.ready == 'true'
       - uses: actions/upload-pages-artifact@v3

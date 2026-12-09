@@ -5,10 +5,21 @@
   "description": "Website tự học ONE-G cho nhân viên và quản lý, triển khai trên GitHub Pages.",
   "type": "module",
   "scripts": {
+    "build-splitter": "node scripts/build-video-splitter.mjs",
+    "test:splitter": "node --test tests/video-splitter.test.mjs",
     "prepare-site": "node scripts/prepare-site.mjs",
     "import": "node scripts/import-course.mjs",
     "check": "node scripts/check-site.mjs",
     "preview": "python3 -m http.server 3000 --bind 0.0.0.0 --directory site"
   },
-  "engines": { "node": ">=22" }
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@ffmpeg/core": "0.12.10",
+    "@ffmpeg/ffmpeg": "0.12.15"
+  },
+  "devDependencies": {
+    "vite": "8.4.2"
+  }
 }
