@@ -1,0 +1,14 @@
+{
+  "name": "oneg-learning",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website tự học ONE-G cho nhân viên và quản lý, triển khai trên GitHub Pages.",
+  "type": "module",
+  "scripts": {
+    "prepare-site": "node scripts/prepare-site.mjs",
+    "import": "node scripts/import-course.mjs",
+    "check": "node scripts/check-site.mjs",
+    "preview": "python3 -m http.server 3000 --bind 0.0.0.0 --directory site"
+  },
+  "engines": { "node": ">=22" }
+}
