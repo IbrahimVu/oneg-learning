@@ -62,6 +62,16 @@ for (const [key, file] of [['review', 'review.pdf'], ['decision', 'decision.pdf'
   await copyFile(original, resolve(root, 'site/assets', file));
   resourceFiles[key] = `assets/${file}`;
 }
+const videoParts = [];
+for (let part = 1; part <= 4; part++) {
+  const file = `video-${part}.mp4`, path = resolve(root, 'course/assets', file);
+  try { if (await hasMp4Header(path)) videoParts.push(file); }
+  catch (error) { if (error.code !== 'ENOENT') throw error; }
+}
+if (videoParts.length === 4) {
+  for (const file of videoParts) await copyFile(resolve(root, 'course/assets', file), resolve(root, 'site/assets', file));
+  resourceFiles.videoParts = videoParts.map(file => `assets/${file}`);
+}
 const index = resolve(root, 'site/index.html');
 const marker = /<!-- ONEG_RESOURCES -->[\s\S]*?<!-- \/ONEG_RESOURCES -->/;
 const html = (await readFile(index, 'utf8')).replace(marker, '');

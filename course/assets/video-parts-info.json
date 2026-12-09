@@ -1,0 +1,53 @@
+{
+  "source": "video.mp4",
+  "sourceBytes": 86008992,
+  "sourceDuration": 236.24,
+  "method": "stream copy at keyframes",
+  "format": "MP4",
+  "codec": "hevc",
+  "width": 2560,
+  "height": 1440,
+  "frameRate": "30/1",
+  "mediaDataIdentical": true,
+  "checkedStreams": [
+    {
+      "type": "video",
+      "codec": "hevc",
+      "packets": 7087
+    },
+    {
+      "type": "audio",
+      "codec": "aac",
+      "packets": 10175
+    }
+  ],
+  "parts": [
+    {
+      "file": "video-1.mp4",
+      "bytes": 21112359,
+      "duration": 50.023008,
+      "sha256": "56518d7f3dd89e274315fedf6c862c346a5a3f9bd92e46586a2e74139953e075"
+    },
+    {
+      "file": "video-2.mp4",
+      "bytes": 21445340,
+      "duration": 60,
+      "sha256": "cb0ad39e999230ecc92139af4470fd487b6f833e7dd7daab80b40bc10fce720b"
+    },
+    {
+      "file": "video-3.mp4",
+      "bytes": 21439538,
+      "duration": 70,
+      "sha256": "d341ecf3ef2b8e5cb3336b313562ca708179c30369181c90727b7161207a6cd2"
+    },
+    {
+      "file": "video-4.mp4",
+      "bytes": 22109345,
+      "duration": 56.24,
+      "sha256": "2817aa960c16728d25f1f89859f117fe29791becc9dbfff2568e710919baef3d"
+    }
+  ],
+  "decodedVideoFramesIdentical": true,
+  "decodedVideoFrameCount": 7087,
+  "sourceSha256": "63487611808d4dfd1c9ab971d6e7ade50bda8155c27683ad73f583fd433206f3"
+}

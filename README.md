@@ -30,7 +30,7 @@ Mở `http://localhost:3000`. Thư mục `site/` là kết quả sinh ra để t
 
 ## PDF và video gốc
 
-Các liên kết Library riêng của ChatGPT không thể dùng làm liên kết tài liệu công khai. Hai PDF gốc đã được đính kèm trong repository. Video gốc đang chờ tích hợp do giới hạn chuyển tệp đính kèm 32 MB của môi trường làm việc. Khi thiếu tệp, trang **Tài liệu gốc** ghi rõ tình trạng và dẫn đến nội dung bài học đã có trên site.
+Các liên kết Library riêng của ChatGPT không thể dùng làm liên kết tài liệu công khai. Hai PDF gốc đã được đính kèm trong repository. Video gốc và bốn phần đã được đưa lên GitHub; dữ liệu hình/tiếng được giữ nguyên, mỗi phần nhỏ hơn 25 MiB. Trình duyệt cần hỗ trợ HEVC/H.265 để phát hình; có nút tải về khi chưa hỗ trợ. Khi thiếu tệp, trang **Tài liệu gốc** ghi rõ tình trạng và dẫn đến nội dung bài học đã có trên site.
 
 Để bổ sung bản gốc, tải các tệp vào [`course/assets/`](course/assets/) với đúng tên:
 
@@ -38,7 +38,8 @@ Các liên kết Library riêng của ChatGPT không thể dùng làm liên kế
 | --- | --- |
 | Tài liệu ôn luyện GTCL + KNL, 30 trang | `review.pdf` |
 | Quyết định 160/2026/QĐTGĐ-GGROUP, 8 trang | `decision.pdf` |
-| Video GTCL & KNL | `video.mp4` |
+| Video GTCL & KNL đầy đủ | `video.mp4` |
+| Bốn phần video giữ nguyên dữ liệu | `video-1.mp4` đến `video-4.mp4` |
 
 Workflow tự sao chép các tệp này vào website và bật nút mở tương ứng. Các trích dẫn PDF dẫn đến đúng trang qua `#page=N`. Chỉ tải tài liệu được phép xuất bản lên GitHub Pages công khai.
 

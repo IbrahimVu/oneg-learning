@@ -8,4 +8,4 @@ Dùng **Add file → Upload files** để đưa các tệp gốc vào thư mục
 
 Commit vào nhánh `main`. Workflow tự triển khai tệp và bật các nút xem tài liệu/video trên site. Giữ đúng tên tệp để hệ thống nhận diện.
 
-Hai tệp `review.pdf` và `decision.pdf` đã có trong repository. Tệp `video.mp4` đang chờ tích hợp. Liên kết Library riêng của ChatGPT không thay thế cho tệp gốc.
+Hai PDF, video gốc `video.mp4` và bốn phần `video-1.mp4` đến `video-4.mp4` đã có trong repository. Các phần giữ nguyên HEVC/H.265, 2560×1440, 30 fps và AAC; mỗi phần nhỏ hơn 25 MiB. Kết quả đối chiếu dữ liệu nằm trong `video-parts-info.json`. Liên kết Library riêng của ChatGPT không thay thế cho tệp gốc.
