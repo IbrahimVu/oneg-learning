@@ -2,6 +2,7 @@ import { readdir, access, appendFile, readFile, writeFile, mkdir, copyFile } fro
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { hasMp4Header } from './mp4-header.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const source = process.argv[2];
@@ -52,6 +53,11 @@ for (const [key, file] of [['review', 'review.pdf'], ['decision', 'decision.pdf'
   const original = resolve(root, 'course/assets', file);
   try { await access(original); }
   catch (error) { if (error.code === 'ENOENT') continue; throw error; }
+  if (key === 'video' && !await hasMp4Header(original)) {
+    resourceFiles.videoIssue = 'invalid';
+    console.warn('::warning file=course/assets/video.mp4::Tệp không có dữ liệu MP4 hợp lệ. Không bật nút phát video.');
+    continue;
+  }
   await mkdir(resolve(root, 'site/assets'), { recursive: true });
   await copyFile(original, resolve(root, 'site/assets', file));
   resourceFiles[key] = `assets/${file}`;
