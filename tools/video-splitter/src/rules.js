@@ -1,6 +1,9 @@
 export const MIB = 1024 * 1024;
 
 export function planFourParts(probe, limitBytes) {
+  const formats = String(probe.format?.format_name || '').split(',');
+  const brand = String(probe.format?.tags?.major_brand || '').trim();
+  if (!formats.includes('mp4') || !brand || brand === 'qt' || /^3g[2p]/i.test(brand)) throw new Error('Nội dung tệp không phải MP4 gốc được hỗ trợ. Công cụ không đổi container để tránh thay định dạng.');
   const video = probe.streams.find(s => s.codec_type === 'video' && !s.disposition?.attached_pic);
   if (!video) throw new Error('Tệp không có luồng hình video để chia.');
   const duration = Number(probe.format?.duration || video.duration);

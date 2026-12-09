@@ -4,8 +4,16 @@ import { planFourParts, verifyPreservation } from '../tools/video-splitter/src/r
 
 const stream = { index: 0, codec_type: 'video', codec_name: 'h264', profile: 'High', width: 1920, height: 1080, pix_fmt: 'yuv420p' };
 function fixture(weights) {
-  return { streams: [stream], format: { duration: weights.length * 2 }, packets: weights.map((size, i) => ({ stream_index: 0, size, flags: 'K_', pts_time: String(i * 2), data_hash: `SHA256:frame${i}` })) };
+  return { streams: [stream], format: { duration: weights.length * 2, format_name: 'mov,mp4,m4a,3gp,3g2,mj2', tags: { major_brand: 'isom' } }, packets: weights.map((size, i) => ({ stream_index: 0, size, flags: 'K_', pts_time: String(i * 2), data_hash: `SHA256:frame${i}` })) };
 }
+test('renaming a different container to MP4 cannot bypass format preservation', () => {
+  const probe = fixture([1, 1, 1, 1]); probe.format.format_name = 'matroska,webm';
+  assert.throws(() => planFourParts(probe, 10), /không phải MP4/);
+});
+test('QuickTime MOV is not silently remuxed to MP4', () => {
+  const probe = fixture([1, 1, 1, 1]); probe.format.tags.major_brand = 'qt  ';
+  assert.throws(() => planFourParts(probe, 10), /không phải MP4/);
+});
 test('four outputs balance encoded bytes instead of assuming equal bitrate', () => {
   const plan = planFourParts(fixture([8, 2, 2, 2, 2, 2, 2, 2, 2, 8]), 9);
   assert.deepEqual(plan.cuts, [2, 10, 18]);
