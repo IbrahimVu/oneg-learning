@@ -30,7 +30,7 @@ Mở `http://localhost:3000`. Thư mục `site/` là kết quả sinh ra để t
 
 ## PDF và video gốc
 
-Các liên kết Library riêng của ChatGPT không thể dùng làm liên kết tài liệu công khai. Repository hiện chưa có hai PDF và video gốc. Khi thiếu tệp, trang **Tài liệu gốc** ghi rõ tình trạng và dẫn đến nội dung bài học đã có trên site.
+Các liên kết Library riêng của ChatGPT không thể dùng làm liên kết tài liệu công khai. Hai PDF gốc đã được đính kèm trong repository. Video gốc đang chờ tích hợp do giới hạn chuyển tệp đính kèm 32 MB của môi trường làm việc. Khi thiếu tệp, trang **Tài liệu gốc** ghi rõ tình trạng và dẫn đến nội dung bài học đã có trên site.
 
 Để bổ sung bản gốc, tải các tệp vào [`course/assets/`](course/assets/) với đúng tên:
 
