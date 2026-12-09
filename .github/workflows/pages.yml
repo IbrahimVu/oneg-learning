@@ -35,7 +35,7 @@ jobs:
           node-version: '22'
       - name: Prepare and check course HTML
         id: course
-        run: npm run prepare-site
+        run: npm run prepare-site -- course/ONE-G_Hoc_tap_On_luyen.html
       - uses: actions/configure-pages@v5
         if: steps.course.outputs.ready == 'true'
       - uses: actions/upload-pages-artifact@v3

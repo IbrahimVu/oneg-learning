@@ -1,9 +1,7 @@
 # Nội dung khóa học
 
-Tải tệp HTML gốc từ ChatGPT Library, rồi dùng **Add file → Upload files** để đưa tệp `.html` vào thư mục này và commit vào nhánh `main`.
+Workflow dùng tệp **ONE-G_Hoc_tap_On_luyen.html** làm nguồn chính. Để cập nhật khóa học, thay tệp này bằng bản mới và commit vào `main`.
 
-Workflow sẽ tự nhập tệp HTML, kiểm tra cấu trúc và triển khai thư mục `site/` lên GitHub Pages. Chỉ đặt **một** tệp HTML nguồn tại đây. Không tải trang đăng nhập ChatGPT hoặc trang bao ngoài của Google Apps Script.
+Chỉ dùng tệp HTML khóa học, không dùng bản lưu trang Library để triển khai website.
 
-Trước lần triển khai đầu tiên, vào **Settings → Pages → Build and deployment → Source**, chọn **GitHub Actions**. Kết nối hiện tại không có quyền bật Pages qua API.
-
-Repository hiện chưa có bài học hoặc ngân hàng câu hỏi. Khi chưa có tệp nguồn, workflow bỏ qua xuất bản và ghi rõ trạng thái chờ nội dung.
+PDF và video gốc được đặt trong thư mục [`assets/`](assets/) theo hướng dẫn tại đó. Khi chưa có các tệp này, website vẫn cho phép học và luyện thi, đồng thời thông báo rõ tình trạng của tài liệu gốc.

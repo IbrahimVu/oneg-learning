@@ -1,58 +1,51 @@
 # ONE-G Learning
 
-Dự án website tự học và ôn luyện Giá trị cốt lõi & Năng lực cốt lõi cho hai đối tượng: **nhân viên** và **quản lý**. Website được chuẩn bị để chạy tĩnh trên GitHub Pages, không cần máy chủ riêng.
+Website tự học Giá trị cốt lõi & Khung năng lực G-Group cho **nhân viên** và **quản lý**, triển khai tĩnh trên GitHub Pages.
 
-## Trạng thái
+## Nội dung
 
-**Đã có repository và cấu hình triển khai. Đang chờ tệp HTML khóa học gốc. Website chưa được xuất bản.**
+- Bài học ngắn, tình huống và so sánh hai cấp độ hành vi.
+- Hai lộ trình có tiến độ riêng: 7 bài cho nhân viên và 9 bài cho quản lý.
+- Thẻ ghi nhớ và lịch ôn cách quãng.
+- 73 câu tự luyện do site biên soạn: nhân viên truy cập 62 câu, quản lý truy cập 73 câu.
+- Lượt học 5 câu, bài 15 câu/5 phút, giải thích và sổ câu sai.
+- Ghi chú, cam kết hành động và xuất/khôi phục tiến độ JSON.
 
-Kết nối GitHub hiện tại ghi được mã nguồn nhưng trả lỗi `403 Resource not accessible by integration` khi bật Pages qua API. Chủ repository cần vào **Settings → Pages → Build and deployment → Source → GitHub Actions** một lần.
+Tiến độ được lưu trong trình duyệt, không tự đồng bộ giữa các thiết bị. Câu hỏi tự luyện không phải ngân hàng câu hỏi chính thức của hệ thống mẫu.
 
-Cuộc trò chuyện tham chiếu mô tả một website gồm bài học ngắn, thẻ ghi nhớ, ôn cách quãng, 73 câu tự luyện có giải thích, bài 15 câu/5 phút, sổ câu sai và tiến độ cá nhân. Những chức năng và nội dung này chỉ có thể kiểm tra sau khi nhận được tệp HTML gốc; repository hiện chưa chứa bài học hoặc ngân hàng câu hỏi.
+## Tệp khóa học và triển khai
 
-Liên kết Library yêu cầu đăng nhập, còn bản xem trước cuộc trò chuyện không kèm nội dung các tệp. Dự án không thay thế nội dung còn thiếu bằng câu hỏi hoặc đáp án tự tạo.
+Nguồn chính là [`course/ONE-G_Hoc_tap_On_luyen.html`](course/ONE-G_Hoc_tap_On_luyen.html). Workflow chọn rõ tệp này, kể cả khi thư mục có các trang HTML khác. Bản lưu trang Library không phải khóa học và không được dùng để triển khai.
 
-## Nhập nội dung
+Workflow `.github/workflows/pages.yml` chạy khi nội dung hoặc cấu hình thay đổi trên nhánh `main`. Nguồn Pages cần đặt là **Settings → Pages → Source → GitHub Actions**.
 
-### Tải trực tiếp trên GitHub
-
-1. Bật **Settings → Pages → Source → GitHub Actions**.
-2. Tải tệp HTML gốc từ Library về máy.
-3. Mở thư mục [`course/`](course/), chọn **Add file → Upload files**, tải đúng một tệp `.html` và commit vào `main`.
-4. Mở **Actions → Deploy learning website to GitHub Pages** để theo dõi. Workflow tự nhập tệp và triển khai. Khi chưa có tệp HTML, workflow bỏ qua xuất bản và ghi rõ trạng thái chờ nội dung.
-
-Bạn cũng có thể đính kèm tệp HTML vào chat để Codex kiểm tra nội dung, giao diện và chức năng trước khi xuất bản.
-
-### Nhập trên máy phát triển
-
-Tải **tệp HTML gốc** từ Library, sau đó chạy với Node.js 22 trở lên:
+Chạy trên máy phát triển với Node.js 22 trở lên và Python 3:
 
 ```sh
-npm run import -- /đường/dẫn/website-học-tập.html
-npm run check
+npm run prepare-site -- course/ONE-G_Hoc_tap_On_luyen.html
 npm run preview
 ```
 
-Mở `http://localhost:3000` để kiểm tra. Lệnh nhập sao chép nguyên nội dung vào `site/index.html`, giữ nguyên ngân hàng câu hỏi và khóa lưu tiến độ của tệp gốc. Tệp HTML cần tự chứa tài nguyên; nếu có ảnh, CSS hoặc JavaScript rời thì cần bổ sung chúng vào `site/` và kiểm tra đường dẫn tương đối.
+Mở `http://localhost:3000`. Thư mục `site/` là kết quả sinh ra để triển khai, không commit vào repository. Lệnh chuẩn bị kiểm tra cấu trúc HTML và từ chối trang đăng nhập hoặc trang bao ngoài.
 
-## Triển khai
+## PDF và video gốc
 
-Sau khi kiểm tra bài học, đáp án, lưu tiến độ và giao diện điện thoại:
+Các liên kết Library riêng của ChatGPT không thể dùng làm liên kết tài liệu công khai. Repository hiện chưa có hai PDF và video gốc. Khi thiếu tệp, trang **Tài liệu gốc** ghi rõ tình trạng và dẫn đến nội dung bài học đã có trên site.
 
-```sh
-git add site
-git commit -m "Add original ONE-G learning website"
-git push origin main
-```
+Để bổ sung bản gốc, tải các tệp vào [`course/assets/`](course/assets/) với đúng tên:
 
-Workflow `.github/workflows/pages.yml` tự nhập tệp HTML nguồn trong `course/` hoặc thư mục gốc, rồi triển khai thư mục `site/` khi nội dung thay đổi trên nhánh `main`. Nếu đã có `site/index.html`, workflow dùng tệp đó. Trong **Settings → Pages**, chọn **GitHub Actions** làm nguồn triển khai. Lần triển khai đầu tiên chỉ được thực hiện khi đã có nội dung khóa học; không xuất bản trang trống.
+| Nội dung | Tệp |
+| --- | --- |
+| Tài liệu ôn luyện GTCL + KNL, 30 trang | `review.pdf` |
+| Quyết định 160/2026/QĐTGĐ-GGROUP, 8 trang | `decision.pdf` |
+| Video GTCL & KNL | `video.mp4` |
 
-GitHub Pages phục vụ nội dung công khai. Các tính năng lưu tiến độ trong trình duyệt của tệp gốc cần được kiểm tra thực tế; GitHub Pages không tự cung cấp tài khoản, đồng bộ tiến độ hoặc cơ sở dữ liệu.
+Workflow tự sao chép các tệp này vào website và bật nút mở tương ứng. Các trích dẫn PDF dẫn đến đúng trang qua `#page=N`. Chỉ tải tài liệu được phép xuất bản lên GitHub Pages công khai.
+
+Nội dung PDF quyết định bản quét và video chưa được đối chiếu đầy đủ. Phần đã có trên site không thay thế toàn văn tài liệu gốc.
 
 ## Nguồn tham chiếu
 
-- Cuộc trò chuyện “Tạo site học tập”, ngày 09/12/2026.
-- Tệp HTML khóa học do chủ dự án cung cấp từ ChatGPT Library (đang chờ).
-- [Trang ôn luyện gốc](https://script.google.com/a/macros/gapo.com.vn/s/AKfycbx_JUjwkmM0oz22Mq_fRTSlp0Rvez5386hSXGdr7gRaGCRgBspW-oYE4j_Vfe14HpWa/exec?view=onluyen).
-
-Tài liệu PDF bản quét và video trong cuộc trò chuyện gốc chưa có trong repository này.
+- Cuộc trò chuyện “Tạo site học tập”.
+- Tệp HTML khóa học do chủ dự án tải lên.
+- [Trang ôn luyện mẫu G-Group](https://script.google.com/a/macros/gapo.com.vn/s/AKfycbx_JUjwkmM0oz22Mq_fRTSlp0Rvez5386hSXGdr7gRaGCRgBspW-oYE4j_Vfe14HpWa/exec?view=onluyen).
